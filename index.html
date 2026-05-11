@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>broder | Próximamente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyanVital: '#49BFE0',
+                        midnightSlate: '#415A70',
+                        boneWhite: '#FBFAF7',
+                        electricLime: '#E2DE00',
+                    },
+                    fontFamily: {
+                        title: ['Space Grotesk', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #415A70; /* Midnight Slate */
+            color: #FBFAF7; /* Bone White */
+            overflow: hidden;
+        }
+
+        /* Animación de rotación para el Radar */
+        @keyframes radar-sweep {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .radar-animation {
+            animation: radar-sweep 10s linear infinite;
+            transform-origin: center;
+        }
+
+        .pulse-soft {
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+
+        .text-reveal {
+            animation: revealUp 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-body min-h-screen flex flex-col items-center justify-center p-6">
+
+    <!-- Contenedor del Radar Animado -->
+    <div class="relative w-full max-w-[500px] aspect-square flex items-center justify-center mb-12">
+        <div class="absolute inset-0 radar-animation">
+            <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Capas de puntos concéntricos -->
+                <g fill="none" stroke="#E2DE00" stroke-width="2">
+                    <!-- Círculos de puntos sutiles de fondo -->
+                    <circle cx="200" cy="200" r="180" stroke-dasharray="2 12" opacity="0.1" />
+                    <circle cx="200" cy="200" r="155" stroke-dasharray="2 10" opacity="0.15" />
+                    <circle cx="200" cy="200" r="130" stroke-dasharray="2 8" opacity="0.2" />
+                    <circle cx="200" cy="200" r="105" stroke-dasharray="2 6" opacity="0.25" />
+                    <circle cx="200" cy="200" r="80" stroke-dasharray="2 5" opacity="0.3" />
+                    <circle cx="200" cy="200" r="55" stroke-dasharray="2 4" opacity="0.35" />
+                    <circle cx="200" cy="200" r="30" stroke-dasharray="2 3" opacity="0.4" />
+                </g>
+
+                <!-- El barrido del radar (La parte sólida que rota) -->
+                <defs>
+                    <conicGradient id="radarGrad" cx="200" cy="200">
+                        <stop offset="0%" stop-color="#E2DE00" stop-opacity="1" />
+                        <stop offset="20%" stop-color="#E2DE00" stop-opacity="0.5" />
+                        <stop offset="40%" stop-color="#E2DE00" stop-opacity="0" />
+                    </conicGradient>
+                    <mask id="sweepMask">
+                        <rect width="100%" height="100%" fill="url(#radarGrad)" />
+                    </mask>
+                </defs>
+
+                <!-- Círculos resaltados por el barrido -->
+                <g stroke="#E2DE00" stroke-width="3" mask="url(#sweepMask)">
+                    <circle cx="200" cy="200" r="180" stroke-dasharray="3 15" />
+                    <circle cx="200" cy="200" r="155" stroke-dasharray="3 13" />
+                    <circle cx="200" cy="200" r="130" stroke-dasharray="3 11" />
+                    <circle cx="200" cy="200" r="105" stroke-dasharray="3 9" />
+                    <circle cx="200" cy="200" r="80" stroke-dasharray="3 7" />
+                    <circle cx="200" cy="200" r="55" stroke-dasharray="3 5" />
+                    <circle cx="200" cy="200" r="30" stroke-dasharray="3 3" />
+                </g>
+                
+                <!-- Centro -->
+                <circle cx="200" cy="200" r="4" fill="#E2DE00" />
+            </svg>
+        </div>
+        
+        <!-- Texto central sutil -->
+        <div class="absolute font-title font-bold text-xs tracking-[0.8em] uppercase opacity-40 translate-y-32">
+            Configurando
+        </div>
+    </div>
+
+    <!-- Contenido de Texto -->
+    <div class="text-center z-10 text-reveal">
+        <p class="text-lg md:text-xl font-light opacity-60 mb-12 max-w-md mx-auto">
+            Estamos creando la estructura que liberará tu talento. Muy pronto.
+        </p>
+        
+        <!-- Línea divisoria minimalista -->
+        <div class="w-12 h-1 bg-cyanVital mx-auto mb-12"></div>
+
+        <!-- Call to Action -->
+        <div class="flex flex-col items-center gap-6">
+            <a href="https://wa.me/tu-numero" target="_blank" class="bg-boneWhite text-midnightSlate px-10 py-4 rounded-full text-xs font-bold uppercase tracking-[0.3em] hover:bg-cyanVital hover:text-white transition-all shadow-2xl">
+                Contacto Directo
+            </a>
+            <p class="text-[10px] font-bold uppercase tracking-[0.4em] opacity-30">
+                wearebroder.com &copy; 2024
+            </p>
+        </div>
+    </div>
+
+    <!-- Indicador de estado sutil en la esquina -->
+    <div class="fixed bottom-10 right-10 flex items-center gap-3 opacity-30">
+        <div class="w-2 h-2 rounded-full bg-electricLime animate-pulse"></div>
+        <span class="text-[9px] font-bold uppercase tracking-widest">Operación Live en Calibración</span>
+    </div>
+
+</body>
+</html>
+
+```
